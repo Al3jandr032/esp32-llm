@@ -33,12 +33,20 @@
 #include "esp_dsp.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 // ----------------------------------------------------------------------------
 // Transformer model
 
 #define TAG "LLM"
+
+// Demo: resultado de la última generación, lo lee el wrapper (engine_*.c)
+typedef struct {
+  int tokens;     // tokens procesados después del primero
+  int64_t us;     // tiempo que tomaron
+} GenStats;
+static GenStats g_last_gen;
 
 
 void malloc_run_state(RunState* s, Config* p) {
@@ -739,8 +747,9 @@ void generate(
   }
 
   // start the main loop
-  long start =
+  int64_t start_us =
       0;     // used to time our code, only initialized after first iteration
+  int64_t last_yield_us = esp_timer_get_time();
   int next;  // will store the next token in the sequence
   int token = prompt_tokens[0];  // kick off with the first token in the prompt
   int pos = 0;                   // position in the sequence
@@ -795,12 +804,18 @@ void generate(
     token = next;
 
     // init the timer here because the first iteration can be slower
-    if (start == 0) {
-      start = time_in_ms();
+    if (start_us == 0) {
+      start_us = esp_timer_get_time();
     }
 
-    // Yield to the RTOS scheduler
-    vTaskDelay(1);
+    // Yield to the RTOS scheduler. Upstream did vTaskDelay(1) on every token,
+    // which costs a full 10 ms tick and hides the real speed of the model.
+    // Once per second is enough to keep the idle-task watchdog happy.
+    int64_t now_us = esp_timer_get_time();
+    if (now_us - last_yield_us > 1000000) {
+      vTaskDelay(1);
+      last_yield_us = esp_timer_get_time();
+    }
   }
   if (cb) {
     cb("\n", user_data);
@@ -808,12 +823,8 @@ void generate(
 
   // report achieved tok/s (pos-1 because the timer starts after first
   // iteration)
-  if (pos > 1) {
-    long end = time_in_ms();
-    ESP_LOGI(
-        TAG, "achieved tok/s: %f\n", (pos - 1) / (double)(end - start) * 1000
-    );
-  }
+  g_last_gen.tokens = pos > 1 ? pos - 1 : 0;
+  g_last_gen.us = pos > 1 ? esp_timer_get_time() - start_us : 0;
 
   free(prompt_tokens);
 }
