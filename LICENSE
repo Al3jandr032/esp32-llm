@@ -1,0 +1,76 @@
+Este repositorio combina código con distintos orígenes. Lee la sección
+"Licencia y procedencia" del README antes de reutilizarlo.
+
+-------------------------------------------------------------------------------
+Contribuciones de Alex López en este repositorio
+(tools/, arduino/, docs/, main/main.c, main/engine*.{c,h}, y los cambios hechos
+a main/llm.c y main/llm8.c a partir del commit d4dcd24)
+-------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Alex López
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+llama2.c (https://github.com/karpathy/llama2.c)
+main/llm.c y main/llm8.c derivan de run.c y runq.c de llama2.c.
+-------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2023 Andrej
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+esp32-llm (https://github.com/doryiii/esp32-llm), por Dory
+-------------------------------------------------------------------------------
+
+El port original al ESP32-S3 (commit c6c647f: main/llm.c, main/llm8.c,
+optimizaciones SIMD/esp-dsp, configuración de compilación) no declara una
+licencia en su repositorio. Se incluye aquí con atribución; los derechos sobre
+ese código pertenecen a su autora. Si quieres reutilizarlo fuera de este
+proyecto, consulta el repositorio original.
+
+-------------------------------------------------------------------------------
+Modelos y tokenizadores (spiffs_data/)
+-------------------------------------------------------------------------------
+
+stories260K.bin y tok512.bin provienen de karpathy/tinyllamas (Hugging Face);
+stories3M-q80.bin y tok4096.bin vienen incluidos en esp32-llm. Todos están
+entrenados con el dataset TinyStories (Eldan y Li, 2023). stories260K-q80.bin se genera con
+tools/quantize_q80.py a partir de stories260K.bin.

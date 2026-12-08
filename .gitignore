@@ -9,3 +9,12 @@ arduino/llm_demo/*.c
 arduino/llm_demo/*.h
 arduino/llm_demo/partitions.csv
 __pycache__/
+
+# notas internas de preparación de la charla (solo locales)
+PLAN.md
+HANDOFF_DEMO.md
+
+# Python
+*.pyc
+.venv/
+venv/
