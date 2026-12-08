@@ -1,0 +1,26 @@
+# Prompts para compare.py --prompts. Estilo TinyStories (el modelo solo vio cuentos infantiles en inglés).
+Once upon a time
+One day, a little boy named Tom
+There was a big dog who
+The sun was shining and
+Lily wanted to play with her friend
+In a small house near the forest
+The cat saw a bird in the tree
+Mom said, "Let's go to the park
+Ben had a red ball. He
+Once there was a happy little fish
+It was a rainy day and
+The little girl was sad because
+A kind old man lived
+Sam and Sue went to the beach
+The bunny found a carrot
+Once upon a time, there was a brave knight
+Tim liked to eat cake. One day
+The car was fast and
+Anna found a shiny box under her bed
+The bear was hungry, so he
+Max wanted to fly like a bird
+At school, the teacher said
+The baby duck could not swim
+There was a magic tree in the garden
+Grandpa told a story about

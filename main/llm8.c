@@ -21,6 +21,10 @@
  * SOFTWARE.
  */
 
+// Solo se compila incluido desde engine_*.c (con prefijo). Así el IDE de
+// Arduino, que compila todo .c de la carpeta, no lo enlaza dos veces.
+#ifdef ENGINE_PREFIX
+
 #include "llm8.h"
 
 #include <ctype.h>
@@ -994,3 +998,5 @@ void generate(
 
   free(prompt_tokens);
 }
+
+#endif  // ENGINE_PREFIX

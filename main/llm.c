@@ -20,6 +20,10 @@
  * SOFTWARE.
  */
 
+// Solo se compila incluido desde engine_*.c (con prefijo). Así el IDE de
+// Arduino, que compila todo .c de la carpeta, no lo enlaza dos veces.
+#ifdef ENGINE_PREFIX
+
 #include "llm.h"
 
 #include <ctype.h>
@@ -219,7 +223,7 @@ void softmax(float* x, int size) {
   }
 }
 
-inline void matmul(float* xout, float* x, float* w, int n, int d) {
+static inline void matmul(float* xout, float* x, float* w, int n, int d) {
   // W (d,n) @ x (n,) -> xout (d,)
   dspm_mult_f32(w, x, xout, d, n, 1);
 }
@@ -828,3 +832,5 @@ void generate(
 
   free(prompt_tokens);
 }
+
+#endif  // ENGINE_PREFIX

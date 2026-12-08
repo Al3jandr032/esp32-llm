@@ -50,9 +50,13 @@ static struct {
 // ----------------------------------------------------------------------------
 // entrada por el puerto serie
 
+// Lee un byte sin bloquear; -1 si no hay. En ESP-IDF es getchar(); el sketch
+// de Arduino la reemplaza por Serial.read() (ver arduino/llm_demo/llm_demo.ino).
+__attribute__((weak)) int demo_platform_getc(void) { return getchar(); }
+
 static int read_char(void) {
   while (1) {
-    int c = getchar();
+    int c = demo_platform_getc();
     if (c != EOF && c != 0xFF) return c;
     vTaskDelay(pdMS_TO_TICKS(10));
   }
@@ -281,7 +285,12 @@ static void init_spiffs(void) {
   ESP_LOGI(TAG, "SPIFFS: %.2f MB usados de %.2f MB", MB(used), MB(total));
 }
 
+// En Arduino, el core ya define app_main(); el sketch llama a demo_main() desde setup().
+#ifdef ARDUINO
+void demo_main(void) {
+#else
 void app_main(void) {
+#endif
   init_spiffs();
   if (heap_caps_get_total_size(MALLOC_CAP_SPIRAM) == 0) {
     ESP_LOGE(TAG, "No se detectó PSRAM. Revisa CONFIG_SPIRAM_MODE_OCT en menuconfig.");

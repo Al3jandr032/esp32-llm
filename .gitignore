@@ -3,3 +3,9 @@ sdkconfig.old
 sdkconfig.defaults.local
 build
 managed_components
+
+# copias generadas por tools/arduino_sync.sh
+arduino/llm_demo/*.c
+arduino/llm_demo/*.h
+arduino/llm_demo/partitions.csv
+__pycache__/

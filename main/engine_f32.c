@@ -19,6 +19,11 @@
 
 #include "engine.h"
 
+// El core de Arduino compila con -Os; el bucle de inferencia lo queremos con -O2.
+#ifdef ARDUINO
+#pragma GCC optimize("O2")
+#endif
+
 #define ENGINE_PREFIX f32_
 #include "engine_prefix.h"
 
